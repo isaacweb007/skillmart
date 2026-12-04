@@ -108,4 +108,46 @@ export const PROGRAMS: Program[] = [
       ],
     },
   },
+  {
+    slug: "ecc",
+    name: "ECC (Everything Claude Code)",
+    repo: "affaan-m/ECC",
+    url: "https://github.com/affaan-m/ECC",
+    ko: {
+      oneLiner: "해커톤 우승자가 실서비스로 다듬은 Claude Code 세팅 전부를 플러그인 하나로 — 스킬 328개·AI 직원 72개·명령어 99개",
+      desc: "앤트로픽×Forum Ventures 해커톤 우승자가 실제 서비스를 만들며 다듬은 작업 방식을 통째로 묶은 플러그인입니다. 설치하면 Claude Code가 '계획을 세우고 → 만들고 → 테스트로 검증하고 → 새 눈으로 셀프 리뷰하고 → 배운 것을 기억'하는 엔지니어링 순서를 스스로 지킵니다. 언어별 전문 리뷰어, 빌드 고치기 전담, 보안 점검 같은 AI 직원 72명이 상황에 맞게 투입되고, 훅(자동 개입 장치)이 품질·안전 체크를 강제합니다. Claude Code 외에 Codex·Opencode·Cursor도 지원.",
+      badges: [["별", "315,884개"], ["언어", "JavaScript"], ["라이선스", "MIT"], ["버전", "v2.2.3 · 2026-12-01"]],
+      steps: [
+        { title: "준비물 확인", body: "Claude Code 2.1 이상, Node 18 이상, Git이 있어야 합니다. 세 줄 다 버전이 찍히면 준비 끝.", code: "claude --version   # 2.1.0 이상\nnode --version     # v18 이상\ngit --version" },
+        { title: "설치 — 두 줄", body: "터미널에 아래 두 줄을 붙여넣으면 끝입니다. 마켓플레이스 등록 → 플러그인 설치 순서입니다.", code: "claude plugin marketplace add https://github.com/affaan-m/ECC\nclaude plugin install ecc@ecc", note: "정품 주의: 공식은 affaan-m/ECC 저장소와 ecc@ecc 슬러그뿐입니다. 비슷한 이름의 미러·재업로드에 악성코드 사례가 있다고 공식 README가 직접 경고합니다." },
+        { title: "옵션 2개 — 안 건드려도 됩니다", body: "설치 끝에 '옵션 2개 미설정'이라고 떠도 걱정 마세요. 기본값(훅 켜짐·standard 강도)이 공식 권장입니다. 쓰다가 너무 참견한다 싶을 때만 Claude Code 안에서 조절하세요.", code: "/plugin configure ecc@ecc", note: "hooks_enabled = 자동 개입 장치 전체 켜고 끄기 · hook_profile = 개입 강도(minimal/standard/strict)." },
+        { title: "쓰는 법 — 평소처럼 일 시키면 됩니다", body: "새로 여는 Claude Code 세션부터 적용됩니다. 따로 부르지 않아도 코드 작업에 자동으로 개입하고, 직접 부르려면 /ecc: 까지 치면 명령어 99개가 자동완성으로 뜹니다. 처음엔 /ecc:ecc-guide(전체 안내)와 /ecc:plan(계획 세우고 확인받기)부터.", code: "/ecc:ecc-guide" },
+        { title: "제거", body: "마음에 안 들면 한 줄로 깨끗이 지워집니다.", code: "claude plugin uninstall ecc@ecc" },
+      ],
+    },
+    vi: {
+      oneLiner: "Toàn bộ thiết lập Claude Code mà quán quân hackathon tôi luyện qua dịch vụ thật, gói trong một plugin — 328 skill · 72 nhân viên AI · 99 lệnh",
+      desc: "Plugin đóng gói trọn cách làm việc mà quán quân hackathon Anthropic × Forum Ventures tôi luyện khi xây dịch vụ thật. Cài vào, Claude Code tự giữ kỷ luật kỹ sư: lập kế hoạch → xây → kiểm chứng bằng test → tự review với góc nhìn mới → ghi nhớ điều đã học. 72 nhân viên AI (reviewer theo từng ngôn ngữ, chuyên gia sửa build, kiểm tra bảo mật…) được điều động đúng lúc, và hook (bộ can thiệp tự động) cưỡng chế kiểm tra chất lượng, an toàn. Ngoài Claude Code còn hỗ trợ Codex, Opencode, Cursor.",
+      badges: [["Sao", "315.884"], ["Ngôn ngữ", "JavaScript"], ["Giấy phép", "MIT"], ["Phiên bản", "v2.2.3 · 2026-12-01"]],
+      steps: [
+        { title: "Kiểm tra chuẩn bị", body: "Cần Claude Code 2.1+, Node 18+, Git. Ba dòng đều in phiên bản là xong.", code: "claude --version   # từ 2.1.0\nnode --version     # từ v18\ngit --version" },
+        { title: "Cài đặt — hai dòng", body: "Dán hai dòng dưới vào terminal là xong: đăng ký marketplace rồi cài plugin.", code: "claude plugin marketplace add https://github.com/affaan-m/ECC\nclaude plugin install ecc@ecc", note: "Cảnh giác hàng nhái: chính thức chỉ có repo affaan-m/ECC và slug ecc@ecc. README chính thức cảnh báo mirror/re-upload trùng tên từng chứa mã độc." },
+        { title: "2 tùy chọn — không đụng cũng được", body: "Cuối phần cài có báo '2 tùy chọn chưa đặt' thì đừng lo: mặc định (hook bật · mức standard) là khuyến nghị chính thức. Chỉ chỉnh khi thấy nó can thiệp quá nhiều, ngay trong Claude Code.", code: "/plugin configure ecc@ecc", note: "hooks_enabled = bật/tắt toàn bộ can thiệp tự động · hook_profile = mức độ (minimal/standard/strict)." },
+        { title: "Cách dùng — cứ giao việc như bình thường", body: "Áp dụng từ phiên Claude Code mở mới. Không cần gọi, nó tự can thiệp khi bạn làm code; muốn gọi trực tiếp thì gõ /ecc: là 99 lệnh hiện ra tự hoàn thành. Bắt đầu với /ecc:ecc-guide (hướng dẫn tổng) và /ecc:plan (lập kế hoạch, chờ bạn duyệt).", code: "/ecc:ecc-guide" },
+        { title: "Gỡ bỏ", body: "Không hợp thì một dòng là sạch.", code: "claude plugin uninstall ecc@ecc" },
+      ],
+    },
+    en: {
+      oneLiner: "A hackathon winner's entire production-honed Claude Code setup in one plugin — 328 skills · 72 AI staff · 99 commands",
+      desc: "A plugin bundling the complete working method an Anthropic × Forum Ventures hackathon winner refined while building a real service. Installed, Claude Code keeps engineering discipline on its own: plan → build → verify with tests → self-review from a fresh context → remember what it learned. 72 AI staff (per-language reviewers, build-fix specialists, security checkers) deploy as needed, and hooks — automatic interveners — enforce quality and safety checks. Supports Codex, Opencode and Cursor besides Claude Code.",
+      badges: [["Stars", "315,884"], ["Language", "JavaScript"], ["License", "MIT"], ["Version", "v2.2.3 · 2026-12-01"]],
+      steps: [
+        { title: "Check prerequisites", body: "You need Claude Code 2.1+, Node 18+ and Git. All three printing versions means you're ready.", code: "claude --version   # 2.1.0 or later\nnode --version     # v18 or later\ngit --version" },
+        { title: "Install — two lines", body: "Paste these two lines into a terminal: register the marketplace, then install the plugin.", code: "claude plugin marketplace add https://github.com/affaan-m/ECC\nclaude plugin install ecc@ecc", note: "Genuine sources only: the official repo is affaan-m/ECC and the official slug is ecc@ecc. The README itself warns that same-named mirrors and re-uploads have carried malware." },
+        { title: "2 options — fine to leave alone", body: "If the installer says '2 options not yet set', don't worry: the defaults (hooks on · standard profile) are the official recommendation. Adjust inside Claude Code only if it feels too hands-on.", code: "/plugin configure ecc@ecc", note: "hooks_enabled = all automatic intervention on/off · hook_profile = intensity (minimal/standard/strict)." },
+        { title: "How to use — just work as usual", body: "Takes effect from newly opened Claude Code sessions. It intervenes automatically as you work on code; to call it directly, type /ecc: and 99 commands autocomplete. Start with /ecc:ecc-guide (the tour) and /ecc:plan (plan first, wait for your confirm).", code: "/ecc:ecc-guide" },
+        { title: "Uninstall", body: "One line removes it cleanly.", code: "claude plugin uninstall ecc@ecc" },
+      ],
+    },
+  },
 ];

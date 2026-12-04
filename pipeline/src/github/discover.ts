@@ -24,6 +24,10 @@ const SEED_REPOS = [
   // 13.9K★인데도 토픽 검색 이월에 밀려 미수집이던 것(2026-11-09 사용자 요청).
   // SKILL.md 는 plugin/skills/lemo-opuscar/ 와 tools/directory/ 두 곳.
   "lemomo-ai/lemo-opuscar",
+  // 31.5만★ ECC(2026-12-04 사용자 요청) — 토픽이 ai-agents 계열이라 검색에 안 걸림.
+  // skills/ 아래 서브스킬 328개가 개별 수록된다(라운드로빈이라 하루 예산 독점은 없음).
+  // 플러그인 통째 설치 안내는 /programs 코너의 ecc 항목이 담당.
+  "affaan-m/ECC",
 ];
 // SKILL.md는 cross-agent 표준이라 Codex·ChatGPT용 스킬 저장소도 같은 파서로 수집된다.
 // grok-skills 토픽은 2026-10 실사에서 최고 3★ — 생태계가 없어 넣지 않는다.
