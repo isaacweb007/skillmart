@@ -31,7 +31,7 @@ function Shot({ n, alt }: { n: number; alt: string }) {
       src={`/terminal/step${n}.webp`}
       alt={alt}
       width={880}
-      height={495}
+      height={492}
       loading={n <= 2 ? "eager" : "lazy"}
       className="mb-4 w-full rounded-xl border border-line bg-surface"
     />

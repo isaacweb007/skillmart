@@ -5,6 +5,7 @@ import CopyChip from "@/components/CopyChip";
 import PromptTabs from "@/components/PromptTabs";
 import { Link } from "@/i18n/navigation";
 import { IMAGE_CATS, IMAGE_PROMPTS, type ImagePromptItem } from "@/lib/image-prompts";
+import { IMAGE_SIZES } from "@/lib/image-prompt-sizes";
 import { pageAlternates } from "@/lib/site";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -37,12 +38,17 @@ export default async function ImagePromptsPage({ params }: Props) {
           <CopyChip text={`/${p.cmd}`} title={t("prompts.copyCmd")} />
           <h3 className="font-display font-semibold">{text.label}</h3>
         </div>
-        {/* 예시 결과물 — 텍스트 표는 복제돼도 결과물은 차별점. alt는 로케일 라벨(이미지 검색 유입) */}
+        {/* 예시 결과물 — 텍스트 표는 복제돼도 결과물은 차별점. alt는 로케일 라벨(이미지 검색 유입)
+            width/height(실측값)와 h-64: 둘이 함께라야 로드 전 자리가 잡힌다. 속성이 종횡비를,
+            h-64가 높이를 확정해 브라우저가 폭까지 미리 계산한다 — 없으면 2px로 있다가 256px로
+            튀어 아래 내용이 장마다 밀렸다. 보이는 결과는 전과 같다(높이 256, 폭은 비율대로). */}
         <img
           src={`/image-prompts/${p.cmd}.webp`}
           alt={text.label}
+          width={IMAGE_SIZES[p.cmd]?.[0]}
+          height={IMAGE_SIZES[p.cmd]?.[1]}
           loading="lazy"
-          className="mb-2 max-h-64 w-auto rounded-lg border border-line"
+          className="mb-2 h-64 w-auto rounded-lg border border-line"
         />
         <div className="flex items-start gap-2 rounded-lg border border-line bg-bg p-3">
           <p className="min-w-0 flex-1 font-mono-plex text-xs leading-relaxed">{text.example}</p>
