@@ -137,8 +137,11 @@
     "signInGoogle": "Tiếp tục với Google",
     "myList": "Đã lưu",
     "signInToSave": "Đăng nhập để lưu skill",
+    "save": "Lưu skill này",
+    "remove": "Bỏ lưu skill này",
     "failed": "Đăng nhập thất bại. Vui lòng thử lại sau.",
     "empty": "Chưa lưu skill nào. Bấm ♡ ở skill bạn thích.",
+    "loadFailed": "Không tải được danh sách đã lưu. Các skill đã lưu vẫn còn nguyên, hãy tải lại trang sau ít phút.",
     "loading": "Đang tải…"
   },
   "og": {

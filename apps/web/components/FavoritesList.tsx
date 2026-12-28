@@ -23,11 +23,11 @@ interface Translation {
 export default function FavoritesList() {
   const t = useTranslations("auth");
   const locale = useLocale();
-  const { ids, signedIn, ready } = useFavorites();
-  const [rows, setRows] = useState<Row[] | null>(null);
+  const { ids, signedIn, ready, loadFailed } = useFavorites();
+  const [rows, setRows] = useState<Row[] | "failed" | null>(null);
 
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || loadFailed) return;
     if (ids.size === 0) {
       setRows([]);
       return;
@@ -37,9 +37,14 @@ export default function FavoritesList() {
       .select("id, slug, skill_translations(locale, name, one_liner)")
       .eq("status", "visible")
       .in("id", [...ids])
-      .then(({ data }) => {
+      .then(({ data, error }) => {
+        if (error) {
+          // 앞서 보여 준 목록이 있으면 그대로 둔다
+          setRows((prev) => (prev?.length ? prev : "failed"));
+          return;
+        }
         setRows(
-          (data ?? []).map((r) => {
+          data.map((r) => {
             const trs = (r.skill_translations ?? []) as Translation[];
             const tr =
               trs.find((x) => x.locale === locale) ?? trs.find((x) => x.locale === "en") ?? trs[0];
@@ -52,7 +57,7 @@ export default function FavoritesList() {
           }),
         );
       });
-  }, [ids, locale, ready]);
+  }, [ids, locale, ready, loadFailed]);
 
   // ready 전에 signedIn을 믿으면 로그인한 사람도 첫 프레임에 "로그인하세요"를 본다
   if (!ready) return <p className="text-sm text-ink-soft">{t("loading")}</p>;
@@ -74,6 +79,12 @@ export default function FavoritesList() {
       </div>
     );
 
+  if (loadFailed || rows === "failed")
+    return (
+      <p role="alert" className="text-sm text-ink-soft">
+        {t("loadFailed")}
+      </p>
+    );
   if (rows === null) return <p className="text-sm text-ink-soft">{t("loading")}</p>;
   if (rows.length === 0) return <p className="text-sm text-ink-soft">{t("empty")}</p>;
 
