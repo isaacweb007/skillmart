@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 
 interface Ctx {
@@ -26,6 +27,7 @@ export function useFavorites() {
 }
 
 export default function FavoritesProvider({ children }: { children: React.ReactNode }) {
+  const t = useTranslations("auth");
   const [ids, setIds] = useState<Set<string>>(new Set());
   const [userId, setUserId] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
@@ -79,16 +81,18 @@ export default function FavoritesProvider({ children }: { children: React.ReactN
         : await supabaseBrowser
             .from("user_favorites")
             .insert({ user_id: userId, skill_id: skillId });
-      if (error) {
+      // 23505는 "이미 담겨 있다"는 뜻이라 실패가 아니다 — 목록을 못 불러온 채 누르면 이렇게 온다
+      if (error && error.code !== "23505") {
         setIds((prev) => {
           const next = new Set(prev);
           if (had) next.add(skillId);
           else next.delete(skillId);
           return next;
         });
+        alert(t("updateFailed"));
       }
     },
-    [ids, userId],
+    [ids, userId, t],
   );
 
   return (

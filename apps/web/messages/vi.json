@@ -142,6 +142,7 @@
     "failed": "Đăng nhập thất bại. Vui lòng thử lại sau.",
     "empty": "Chưa lưu skill nào. Bấm ♡ ở skill bạn thích.",
     "loadFailed": "Không tải được danh sách đã lưu. Các skill đã lưu vẫn còn nguyên, hãy tải lại trang sau ít phút.",
+    "updateFailed": "Không cập nhật được danh sách đã lưu. Vui lòng thử lại sau.",
     "loading": "Đang tải…"
   },
   "og": {

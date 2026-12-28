@@ -142,6 +142,7 @@
     "failed": "Sign-in failed. Please try again in a moment.",
     "empty": "Nothing saved yet. Tap ♡ on a skill you like.",
     "loadFailed": "Couldn't load your saved skills. They're still there. Refresh the page in a moment.",
+    "updateFailed": "Couldn't update your saved skills. Please try again in a moment.",
     "loading": "Loading…"
   },
   "og": {
