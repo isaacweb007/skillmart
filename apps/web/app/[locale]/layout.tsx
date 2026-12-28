@@ -4,12 +4,13 @@ import Script from "next/script";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { preload } from "react-dom";
 import FavoritesProvider from "@/components/FavoritesProvider";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { routing } from "@/i18n/routing";
-import { inter, mono } from "@/lib/fonts";
 import { SITE_URL } from "@/lib/site";
+import "../fonts.css";
 import "../globals.css";
 
 export function generateStaticParams() {
@@ -45,9 +46,17 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const fontVars = `${inter.variable} ${mono.variable}`;
+  // 모든 화면이 쓰는 글꼴만 미리 받는다. 주소는 fonts.css와 같아야 한다(다르면 두 번 받는다)
+  for (const name of [
+    "inter-v21-latin",
+    "inter-v21-vietnamese",
+    "jetbrains-mono-v24-latin",
+    "jetbrains-mono-v24-vietnamese",
+  ]) {
+    preload(`/fonts/${name}.woff2`, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  }
   return (
-    <html lang={locale} className={fontVars}>
+    <html lang={locale}>
       <body className="flex min-h-screen flex-col">
         <NextIntlClientProvider>
           <FavoritesProvider>

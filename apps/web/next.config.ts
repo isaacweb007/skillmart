@@ -10,6 +10,15 @@ const nextConfig: NextConfig = {
     "/[locale]/opengraph-image": ["./assets/fonts/**"],
     "/[locale]/skills/[slug]/opengraph-image": ["./assets/fonts/**"],
   },
+  // 글꼴 파일 이름에 판 번호가 있어 내용이 바뀌지 않는다 — 다시 묻지 않고 저장해 둔 것을 쓰게 한다
+  async headers() {
+    return [
+      {
+        source: "/fonts/:file*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+    ];
+  },
 };
 
 export default withNextIntl(nextConfig);
